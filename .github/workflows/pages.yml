@@ -29,6 +29,9 @@ jobs:
               cp -a "$d"/. site/
             fi
           fi
+          for f in index.html og.jpg soap.jpg; do
+            if [ -f "$f" ]; then cp -f "$f" site/; fi
+          done
           ls -la site
       - uses: actions/configure-pages@v5
         with:
